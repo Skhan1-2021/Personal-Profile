@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sazzad Khan — Business Analyst | Global CRM Transformation</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ───────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0f1923;
+    --ink-mid:   #2c3a47;
+    --ink-light: #566573;
+    --accent:    #1a3a6b;
+    --accent-2:  #c0392b;
+    --rule:      #c8d2dc;
+    --rule-light:#e8ecf0;
+    --bg:        #ffffff;
+    --bg-soft:   #f5f7fa;
+    --tag-bg:    #eef1f7;
+  }
+
+  html { font-size: 13.5px; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── PRINT / A4 LAYOUT ──────────────────────────────── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 12mm 14mm 10mm 14mm;
+    background: var(--bg);
+  }
+
+  @media print {
+    html { font-size: 12px; }
+    body { background: #fff; }
+    .page { margin: 0; padding: 10mm 12mm 8mm 12mm; box-shadow: none; }
+    a { color: inherit !important; text-decoration: none !important; }
+    .no-print { display: none; }
+  }
+
+  @media screen {
+    body { background: #d8dde3; padding: 30px 0 60px; }
+    .page {
+      box-shadow: 0 4px 40px rgba(0,0,0,0.18), 0 1px 6px rgba(0,0,0,0.08);
+      border-radius: 2px;
+    }
+  }
+
+  /* ── HEADER ─────────────────────────────────────────── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 24px;
+    align-items: start;
+    padding-bottom: 10px;
+    border-bottom: 2.5px solid var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .header-left h1 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .header-tagline {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--ink-light);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .header-links {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 10px;
+    font-size: 0.73rem;
+    color: var(--accent);
+  }
+
+  .header-links a {
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .header-links a:hover { text-decoration: underline; }
+
+  .header-links .sep {
+    color: var(--rule);
+    font-weight: 300;
+  }
+
+  .header-right {
+    text-align: right;
+    font-size: 0.74rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+    flex-shrink: 0;
+  }
+
+  .header-right a {
+    color: var(--ink-light);
+    text-decoration: none;
+  }
+
+  .header-right strong {
+    display: block;
+    color: var(--ink-mid);
+    font-weight: 500;
+  }
+
+  /* ── SECTION HEADERS ────────────────────────────────── */
+  .section { margin-top: 9px; }
+
+  .section-title {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 7px;
+  }
+
+  /* ── SUMMARY ────────────────────────────────────────── */
+  .summary {
+    font-size: 0.82rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+
+  .summary strong { color: var(--ink); font-weight: 500; }
+
+  /* ── COMPETENCIES ───────────────────────────────────── */
+  .competencies {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+  }
+
+  .comp-row {
+    display: flex;
+    gap: 6px;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    align-items: baseline;
+  }
+
+  .comp-row::before {
+    content: "▸";
+    color: var(--accent-2);
+    font-size: 0.6rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .comp-label {
+    color: var(--accent);
+    font-weight: 500;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .comp-val {
+    color: var(--ink-light);
+  }
+
+  /* ── EXPERIENCE ─────────────────────────────────────── */
+  .exp-item { margin-bottom: 9px; }
+  .exp-item:last-child { margin-bottom: 0; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .exp-company {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .exp-company .pipe {
+    font-weight: 300;
+    color: var(--rule);
+    margin: 0 4px;
+  }
+
+  .exp-title {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--ink-mid);
+  }
+
+  .exp-meta {
+    text-align: right;
+    flex-shrink: 0;
+    font-size: 0.73rem;
+    color: var(--ink-light);
+    line-height: 1.4;
+  }
+
+  .exp-meta .city { color: var(--ink-light); }
+  .exp-meta .dates { color: var(--accent); font-weight: 500; }
+
+  .exp-bullets {
+    list-style: none;
+    margin-top: 4px;
+  }
+
+  .exp-bullets li {
+    display: flex;
+    gap: 7px;
+    font-size: 0.775rem;
+    line-height: 1.5;
+    color: var(--ink-mid);
+    margin-bottom: 3px;
+    align-items: baseline;
+  }
+
+  .exp-bullets li::before {
+    content: "•";
+    color: var(--accent-2);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+
+  .exp-bullets li b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .metric {
+    color: var(--accent-2);
+    font-weight: 600;
+  }
+
+  /* ── EDUCATION ──────────────────────────────────────── */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+  }
+
+  .edu-item {}
+
+  .edu-degree {
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .edu-school {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .edu-detail {
+    font-size: 0.72rem;
+    color: var(--ink-light);
+    margin-top: 1px;
+    line-height: 1.4;
+  }
+
+  /* ── PROJECTS ───────────────────────────────────────── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 16px;
+  }
+
+  .proj-item {
+    background: var(--bg-soft);
+    border-left: 2px solid var(--accent);
+    padding: 6px 8px;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .proj-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+
+  .proj-title {
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .proj-company {
+    font-size: 0.67rem;
+    color: var(--ink-light);
+    background: var(--tag-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .proj-link {
+    font-size: 0.67rem;
+    color: var(--accent-2);
+    text-decoration: none;
+    margin-left: auto;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .proj-link:hover { text-decoration: underline; }
+
+  .proj-desc {
+    font-size: 0.73rem;
+    color: var(--ink-light);
+    line-height: 1.45;
+  }
+
+  /* ── CERTIFICATIONS ─────────────────────────────────── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 16px;
+  }
+
+  .cert-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.75rem;
+    padding: 3px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+
+  .cert-row:last-child { border-bottom: none; }
+
+  .cert-name {
+    color: var(--ink-mid);
+    display: flex;
+    gap: 5px;
+    align-items: baseline;
+    flex: 1;
+  }
+
+  .cert-name::before {
+    content: "✦";
+    font-size: 0.55rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .cert-date {
+    color: var(--accent);
+    font-weight: 500;
+    white-space: nowrap;
+    font-size: 0.71rem;
+  }
+
+  /* ── LANGUAGES ──────────────────────────────────────── */
+  .lang-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .lang-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.775rem;
+  }
+
+  .lang-name { font-weight: 500; color: var(--ink); }
+
+  .lang-level {
+    font-size: 0.7rem;
+    color: var(--ink-light);
+  }
+
+  .lang-pips {
+    display: flex;
+    gap: 2px;
+  }
+
+  .lang-pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+
+  .lang-pip.filled { background: var(--accent); }
+
+  /* ── PRINT BUTTON ───────────────────────────────────── */
+  .print-bar {
+    width: 210mm;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .print-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 7px 18px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: opacity 0.15s;
+  }
+
+  .print-btn:hover { opacity: 0.85; }
+
+  .print-btn.outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+  }
+
+  /* ── PAGE BREAK HELPER ──────────────────────────────── */
+  .page-break { page-break-before: always; }
+
+  /* ── DIVIDER ────────────────────────────────────────── */
+  .mini-divider {
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent-2);
+    vertical-align: middle;
+    margin: 0 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Print bar (screen only) -->
+<div class="print-bar no-print">
+  <button class="print-btn outline" onclick="window.print()">⎙ Save as PDF</button>
+  <button class="print-btn" onclick="window.print()">Print CV</button>
+</div>
+
+<div class="page">
+
+  <!-- ══ HEADER ══════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-left">
+      <h1>Sazzad Khan</h1>
+      <div class="header-tagline">Business Analyst &nbsp;·&nbsp; Global CRM Transformation &nbsp;·&nbsp; Stakeholder Management &nbsp;·&nbsp; SAP S/4HANA &nbsp;·&nbsp; Agile</div>
+      <div class="header-links">
+        <a href="https://linkedin.com/in/sazzad-khan" target="_blank">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          linkedin.com/in/sazzad-khan
+        </a>
+        <span class="sep">|</span>
+        <a href="https://github.com/Skhan1-2021" target="_blank">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          github.com/Skhan1-2021
+        </a>
+        <span class="sep">|</span>
+        <a href="https://gemini.google.com/share/ba0617a4fe50" target="_blank">sazzadkhan.dev</a>
+      </div>
+    </div>
+    <div class="header-right">
+      <a href="mailto:khan.sazzadenv@gmail.com"><strong>khan.sazzadenv@gmail.com</strong></a>
+      +49 176 3117 5831<br>
+      Bochum, Germany<br>
+      <span style="color:var(--accent);font-style:italic;font-size:0.7rem;">Open to Bad Homburg / Hybrid</span>
+    </div>
+  </header>
+
+  <!-- ══ PROFESSIONAL SUMMARY ════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">Professional Summary</div>
+    <p class="summary">
+      <strong>Business-driven Business Analyst</strong> with 3+ years of experience operating confidently with senior business stakeholders in <strong>complex, global corporate environments</strong> — translating their strategic vision directly into actionable requirements, process redesigns, and measurable outcomes. Not a technical proxy: I own the business dialogue, challenge assumptions, and drive CRM transformation end-to-end across cross-functional and international teams. Delivered <span class="metric">30% KPI improvement</span> and <span class="metric">€200K annual savings</span> at Amazon. SAP&nbsp;S/4HANA certified &nbsp;·&nbsp; Agile/Scrum &nbsp;·&nbsp; English C2 &nbsp;·&nbsp; German B2.
+    </p>
+  </section>
+
+  <!-- ══ CORE COMPETENCIES ════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">Core Competencies</div>
+    <div class="competencies">
+      <div class="comp-row"><span class="comp-label">Business Analysis &amp; Requirements:</span><span class="comp-val">Requirements Elicitation, Vision Workshops, Process Design, Feasibility &amp; Impact Assessment, User Stories &amp; Acceptance Criteria, UAT</span></div>
+      <div class="comp-row"><span class="comp-label">Global Stakeholder Management:</span><span class="comp-val">Senior &amp; C-Suite Engagement, Cross-functional Facilitation, Complex Negotiation, IT–Business Bridge, International Coordination (70+ sites, 100+ cities)</span></div>
+      <div class="comp-row"><span class="comp-label">CRM Transformation:</span><span class="comp-val">CRM Pipeline Design, Customer Journey Mapping, Marketing &amp; Sales Data Analysis, KPI Framework Design, Salesforce Concepts, SAP CRM/S/4HANA (Certified)</span></div>
+      <div class="comp-row"><span class="comp-label">Data &amp; Analytics:</span><span class="comp-val">SQL, Python (Pandas, NumPy), Power BI (DAX), Tableau, AWS (Glue, S3, Redshift), ETL Pipelines, Statistical Modelling (PCA, ANOVA)</span></div>
+      <div class="comp-row"><span class="comp-label">Agile &amp; Delivery:</span><span class="comp-val">Agile/Scrum, Sprint Planning, Backlog Grooming, Jira, Confluence, Requirements Management, Change Management, Roadmap Planning</span></div>
+      <div class="comp-row"><span class="comp-label">AI &amp; Process Automation:</span><span class="comp-val">Agentic AI (LangChain, LangGraph), LLM Deployment, RAG, Process Digitalization, Workflow Automation</span></div>
+    </div>
+  </section>
+
+  <!-- ══ PROFESSIONAL EXPERIENCE ══════════════════════════ -->
+  <section class="section">
+    <div class="section-title">Professional Experience</div>
+
+    <!-- Amazon -->
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">Amazon Erfurt GmbH <span class="pipe">|</span><span class="exp-title"> Business Analyst — Global Process Transformation &amp; Stakeholder Strategy</span></div>
+        </div>
+        <div class="exp-meta">
+          <div class="city">Erfurt, Germany</div>
+          <div class="dates">Feb 2024 – Present</div>
+        </div>
+      </div>
+      <ul class="exp-bullets">
+        <li><b>Senior Stakeholder Engagement &amp; Business Vision:</b> Operated as the primary business dialogue partner for 10+ cross-functional leadership teams (Operations, Finance, IT, Senior Management) — not as a technical proxy, but as the analyst who directly challenged assumptions, shaped the vision for operational systems, and translated complex business needs into strategic requirements. Facilitated executive-level workshops aligning stakeholders on KPI definitions, process scope, and transformation roadmaps.</li>
+        <li><b>CRM-Equivalent Transformation — End-to-End:</b> Led requirements elicitation, process design, and implementation oversight as the BA owning both business dialogue and technical delivery — <span class="metric">30% KPI improvement</span> and <span class="metric">€200K annual savings</span>.</li>
+        <li><b>Requirements Management &amp; Agile Delivery:</b> Authored user stories, acceptance criteria, and functional specifications for 10+ product initiatives; led sprint planning and backlog grooming (Jira/Confluence); performed UAT to validate implementations matched original requirements. Reduced manual effort by <span class="metric">40%</span> through Python/SQL pipeline automation.</li>
+        <li><b>AI &amp; Automation Innovation:</b> Identified, designed, and deployed an LLM-based Agentic AI tool (LangChain) — eliminated <span class="metric">20+ hrs/week</span> of manual work; presented business case and ROI to senior leadership.</li>
+      </ul>
+    </div>
+
+    <!-- Brenntag -->
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">Brenntag SE <span class="pipe">|</span><span class="exp-title"> Category Strategy Analyst — Global Process &amp; Stakeholder Management</span></div>
+        </div>
+        <div class="exp-meta">
+          <div class="city">Essen, Germany</div>
+          <div class="dates">Apr 2023 – Dec 2023</div>
+        </div>
+      </div>
+      <ul class="exp-bullets">
+        <li><b>Complex Global Stakeholder Management (70+ Sites):</b> Engaged directly with senior Finance, Sales, Operations, and IT leadership across 70+ global sites — facilitated multi-stakeholder workshops, acted as trusted bridge between business units and IT transformation team, and presented improvement business cases to senior management.</li>
+        <li><b>SAP S/4HANA Transformation — Business Requirements Owner:</b> Owned the business requirements workstream for SAP S/4HANA implementation — coordinating current-state/target-state process mapping, data migration requirements, and system integration scope across business and IT boundaries; ensured data integrity and business continuity throughout rollout.</li>
+        <li><b>BI Reporting &amp; CRM-Equivalent Analytics:</b> Built Power BI and Tableau dashboards providing Finance &amp; Sales leadership with near-real-time visibility of commercial KPIs across global business units; developed SQL validation frameworks for data quality and governance.</li>
+      </ul>
+    </div>
+
+    <!-- ICLEI -->
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">ICLEI – Local Governments for Sustainability <span class="pipe">|</span><span class="exp-title"> Data Analytics &amp; Stakeholder Management Intern · SCIP/UNEP/World Bank</span></div>
+        </div>
+        <div class="exp-meta">
+          <div class="city">Bonn, Germany</div>
+          <div class="dates">Jul 2021 – Nov 2021</div>
+        </div>
+      </div>
+      <ul class="exp-bullets">
+        <li><b>Institutional Stakeholder Engagement (100+ Cities, UNEP/World Bank):</b> Engaged with government ministers, municipal directors, and NGO executives across 100+ cities — managed relationships, coordinated milestones, presented findings at C-suite and ministerial level.</li>
+        <li><b>Global Programme Analytics &amp; KPI Reporting:</b> Built Tableau dashboards tracking programme KPIs for senior leadership; analyzed <span class="metric">10,000+</span> data samples (R, Python, SQL; PCA, ANOVA) — <span class="metric">50% reduction</span> in processing time; <span class="metric">20+ hrs/month</span> saved in executive reporting.</li>
+      </ul>
+    </div>
+
+    <!-- LIST -->
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">Luxembourg Institute of Science &amp; Technology (LIST) <span class="pipe">|</span><span class="exp-title"> Research Analyst Intern</span></div>
+        </div>
+        <div class="exp-meta">
+          <div class="city">Luxembourg</div>
+          <div class="dates">May 2020 – Nov 2020</div>
+        </div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Statistical analysis on <span class="metric">10,000+</span> datasets (R, Python, SQL) — <span class="metric">50%</span> processing time reduction; communicated findings to governmental and scientific stakeholders.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ EDUCATION ════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">Education</div>
+    <div class="edu-grid">
+      <div class="edu-item">
+        <div class="edu-school">Technische Hochschule Köln</div>
+        <div class="edu-degree">M.Sc. Technology &amp; Resources Management — Data Analytics, International Management &amp; Systems Analysis</div>
+        <div class="edu-detail">Grade: 1.9 (with Distinction) &nbsp;·&nbsp; Cologne, Germany &nbsp;·&nbsp; Mar 2019 – Apr 2023<br>Focus: Quantitative Analysis, KPI Systems, Global Project Management, ESG &amp; Stakeholder Strategy</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-school">Independent University Bangladesh</div>
+        <div class="edu-degree">M.Sc. Environment &amp; Sustainability Management</div>
+        <div class="edu-detail">Grade: 1.3 &nbsp;·&nbsp; Dhaka, Bangladesh &nbsp;·&nbsp; Jan 2017 – Jan 2019<br>Focus: Governance, Stakeholder Strategy &amp; Systems Analysis</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ KEY PROJECTS ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">Key Projects &amp; Business Intelligence</div>
+    <div class="projects-grid">
+
+      <div class="proj-item">
+        <div class="proj-header">
+          <span class="proj-title">MVGM Portfolio Market Gap Analysis</span>
+          <span class="proj-company">MVGM</span>
+          <a class="proj-link" href="https://htmlpreview.github.io/?https://github.com/Skhan1-2021/Enpal-Capital-Efficient_Investment_Model/blob/main/MVGM_Portfolio_Market_Gap_Analysis.html" target="_blank">↗ Live Dashboard</a>
+        </div>
+        <div class="proj-desc">End-to-end business analysis of portfolio gaps across commercial property segments — stakeholder-ready dashboards for strategic decisions on market positioning and portfolio optimization. Demonstrates BA-level analytical storytelling for senior audiences.</div>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-header">
+          <span class="proj-title">ABS Risk &amp; Pricing Dashboard</span>
+          <span class="proj-company">Enpal</span>
+          <a class="proj-link" href="https://htmlpreview.github.io/?https://github.com/Skhan1-2021/Enpal-Capital-Efficient_Investment_Model/blob/main/Enpal_ABS_Risk_Dashboard.html" target="_blank">↗ Live Dashboard</a>
+        </div>
+        <div class="proj-desc">Interactive financial risk and pricing model across customer segments — institutional decision-makers, scenario analysis, NPV modeling, and executive-ready data storytelling. CRM analytics mindset: segmentation → pipeline risk → business recommendation.</div>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-header">
+          <span class="proj-title">Project Sunshine — Portfolio P&amp;L &amp; Customer Segmentation</span>
+          <span class="proj-company">Enpal</span>
+          <a class="proj-link" href="https://htmlpreview.github.io/?https://github.com/Skhan1-2021/Enpal-Capital-Efficient_Investment_Model/blob/main/ProjectSunshine.html" target="_blank">↗ Live Dashboard</a>
+        </div>
+        <div class="proj-desc">SCHUFA-segmented credit and P&amp;L analysis across customer cohorts — risk-adjusted returns, portfolio segmentation, interactive scenario analysis. Presented at Enpal Investment Analyst Hiring Event (March 2026).</div>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-header">
+          <span class="proj-title">R&amp;I Risk Mitigation Dashboard — Global Operations</span>
+          <span class="proj-company">BP Gelsenkirchen</span>
+          <a class="proj-link" href="https://htmlpreview.github.io/?https://github.com/Skhan1-2021/Enpal-Capital-Efficient_Investment_Model/blob/main/Active_Scope_Dashboard_BP_Gelsenkirchen_SazzadKhan.html" target="_blank">↗ Live Dashboard</a>
+        </div>
+        <div class="proj-desc">Operational risk tracking dashboard for complex, multi-stakeholder global operations — scope management, risk mitigation workflows, and compliance KPIs across departments. Reflects enterprise-scale complex-setup BA work.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ CERTIFICATIONS ════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">Certifications</div>
+    <div class="certs-grid">
+      <div>
+        <div class="cert-row">
+          <span class="cert-name">SAP Certified Business Analyst (S/4HANA)</span>
+          <span class="cert-date">Nov 2025</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-name">Agentic AI – RAG &amp; Reflexion Agents · LangChain/LangGraph (IBM, Google, DeepLearning.AI)</span>
+          <span class="cert-date">Feb 2026</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-name">Microsoft Certified IT Professional / Office Specialist (incl. Power BI)</span>
+          <span class="cert-date">Jan 2026</span>
+        </div>
+      </div>
+      <div>
+        <div class="cert-row">
+          <span class="cert-name">Microsoft, AWS, IBM &amp; Google Certified Data Analytics</span>
+          <span class="cert-date">Dec 2024</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-name">Supply Chain &amp; Operations Management – NASBA</span>
+          <span class="cert-date">Jun 2020</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ LANGUAGES ════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">Languages</div>
+    <div class="lang-row">
+      <div class="lang-item">
+        <span class="lang-name">English</span>
+        <span class="lang-level">C2 — Business Proficient</span>
+        <div class="lang-pips">
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">German</span>
+        <span class="lang-level">B2 — Professional</span>
+        <div class="lang-pips">
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Bengali</span>
+        <span class="lang-level">Native</span>
+        <div class="lang-pips">
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Hindi / Urdu</span>
+        <span class="lang-level">Native</span>
+        <div class="lang-pips">
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+          <div class="lang-pip filled"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+</body>
+</html>
